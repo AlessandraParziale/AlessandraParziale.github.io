@@ -1,819 +1,633 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alessandra Parziale | Ph.D. Student</title>
+    <meta name="description" content="Alessandra Parziale, Ph.D. student at the Gran Sasso Science Institute. Research on fairness testing and fairness engineering for LLM-based software systems.">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/icons/Icons.png">
     <link rel="shortcut icon" type="image/png" href="assets/icons/Icons.png">
-    
+
+    <!-- Fonts and icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* ========== COLORS: change them here, the whole site follows ========== */
+        :root {
+            --pink: #AC5BB8;        /* main pink */
+            --pink-text: #9A47A6;   /* same pink, slightly darker so small text stays readable */
+            --pink-hover: #83398E;
+            --pink-soft: #F8EBF9;   /* labels and light backgrounds */
+            --line: #F0E2F2;        /* box borders */
+            --page: #FEFBFE;        /* page background */
+            --text: #2E2A30;
+            --muted: #6B6470;
+            --shadow: 0 6px 24px rgba(172, 91, 184, 0.08);
         }
 
-        :root {
-            --primary-color: #8B7AB8;
-            --secondary-color: #6B5B95;
-            --text-color: #2c3e50;
-            --light-text: #666;
-            --border-color: #e0e0e0;
-            --bg-white: #ffffff;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-white);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--page);
         }
 
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-            padding: 1rem 0;
+        ul { list-style: none; }
+        a { color: var(--pink-text); }
+
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+        .box {
+            padding: 1.6rem 1.75rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
         }
+
+        /* ---------- Menu ---------- */
+        header { position: sticky; top: 0; z-index: 10; padding: 0.9rem 0; }
 
         .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
+            position: relative;
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
+            min-height: 3.5rem;
+            padding: 0 0.6rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
         }
 
-        .logo {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--secondary-color);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
+        nav ul { display: flex; gap: 0.25rem; }
 
         nav a {
-            color: var(--text-color);
-            text-decoration: none;
+            display: block;
+            padding: 0.45rem 1rem;
+            border-radius: 20px;
+            color: var(--text);
             font-size: 0.95rem;
-            transition: color 0.3s;
+            font-weight: 500;
+            text-decoration: none;
         }
 
-        nav a:hover, nav a.active {
-            color: var(--primary-color);
-        }
+        nav a:hover { color: var(--pink-text); }
+        nav a.active { background: var(--pink-soft); color: var(--pink-text); font-weight: 600; }
 
         .hamburger {
             display: none;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            background: none;
+            color: var(--pink-text);
+            font-size: 1.25rem;
             cursor: pointer;
-            font-size: 1.5rem;
-            color: var(--secondary-color);
         }
 
-        /* Main Content */
-        main {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 6rem 2rem 4rem;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            margin-bottom: 4rem;
-            display: flex;
-            align-items: center;
+        /* ---------- Intro ---------- */
+        .hero {
+            display: grid;
+            grid-template-columns: 270px 1fr;
             gap: 3rem;
+            align-items: center;
+            margin-top: 0.5rem;
+            padding: 2.25rem 2.5rem;
         }
 
-        .profile-image-container {
-            flex-shrink: 0;
-        }
+        .profile { text-align: center; }
 
-        .profile-image {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
+        .profile img {
+            display: block;
+            width: 210px;
+            height: 240px;
+            margin: 0 auto 1.1rem;
             object-fit: cover;
-            border: 3px solid var(--primary-color);
+            object-position: 50% 15%;
+            border-radius: 24px;
         }
 
-        .hero-content h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--secondary-color);
-        }
+        h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+        .role { margin-top: 0.25rem; color: var(--pink-text); font-weight: 600; }
+        .place { margin: 0.35rem 0; line-height: 1.5; color: var(--muted); }
+        .email { font-weight: 600; text-decoration: none; }
+        .email:hover { text-decoration: underline; }
+        .contacts { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.9rem; }
 
-        .hero-content .subtitle {
-            font-size: 1.2rem;
-            color: var(--light-text);
-            margin-bottom: 1rem;
-        }
-
-        .bio-text {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .contact-info {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--light-text);
-            font-size: 0.9rem;
-        }
-
-        .contact-item i {
-            color: var(--primary-color);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: var(--primary-color);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .social-links a:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-3px);
-        }
-
-        /* Section Titles */
-        .section-title {
-            font-size: 1.8rem;
-            margin: 3rem 0 1.5rem;
-            color: var(--secondary-color);
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 0.5rem;
-        }
-
-        /* Publications */
-        .publication-item {
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-
-        .publication-item:hover {
-            box-shadow: 0 4px 12px rgba(139, 122, 184, 0.1);
-            border-color: var(--primary-color);
-        }
-
-        .publication-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .publication-authors {
-            color: var(--light-text);
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .publication-venue {
-            color: var(--primary-color);
-            font-size: 0.9rem;
-            font-style: italic;
-            margin-bottom: 1rem;
-        }
-
-        .publication-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .publication-link {
-            padding: 0.5rem 1rem;
-            background-color: var(--primary-color);
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .publication-type-badge {
+        .social {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.5rem 1rem;
-            background-color: white;
-            color: var(--primary-color);
-            font-size: 0.8rem;
-            font-weight: 600;
-            border: 2px solid var(--primary-color);
-            border-radius: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--pink-soft);
+            color: var(--pink-text);
+            text-decoration: none;
         }
 
+        .social:hover { background: var(--pink-text); color: #fff; }
+        .bio { font-size: 1.05rem; }
+        .bio p + p { margin-top: 0.9rem; }
+        .bio strong { font-weight: 600; color: var(--pink-text); }
 
-        .publication-link:hover {
-            background-color: var(--secondary-color);
-        }
+        /* ---------- Titles ---------- */
+        section.box { margin-top: 1.5rem; padding: 2.25rem 2.5rem; }
+        h2 { margin-bottom: 1.1rem; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+        h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+        .group-title { display: flex; align-items: center; gap: 0.75rem; margin: 1.75rem 0 0.9rem; }
+        h2 + .group-title { margin-top: 0; }
 
-        /* Awards */
-        .award-item {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-        }
-
-        .award-icon {
-            font-size: 2rem;
-            color: var(--primary-color);
-        }
-
-        .award-content h3 {
-            color: var(--secondary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .award-content p {
-            color: var(--light-text);
-            line-height: 1.6;
-        }
-
-        /* CV Section */
-        .cv-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .cv-category {
-            background: #fafafa;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-        }
-
-        .cv-category h3 {
-            font-size: 1.1rem;
-            color: var(--secondary-color);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--primary-color);
-        }
-
-        .cv-item {
-            margin-bottom: 1rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .cv-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .cv-item-title {
-            font-weight: 600;
-            color: var(--text-color);
-            margin-bottom: 0.3rem;
+        .count {
+            min-width: 2rem;
+            padding: 0.05rem 0.6rem;
+            border-radius: 14px;
+            background: var(--pink-text);
+            color: #fff;
             font-size: 0.95rem;
-        }
-
-        .cv-item-subtitle {
-            color: var(--light-text);
-            font-size: 0.85rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .cv-item-period {
-            color: var(--primary-color);
-            font-size: 0.8rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .cv-item-period2 {
-            color: var(--primary-color);
-            font-size: 0.9rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .cv-item-description {
-            color: var(--light-text);
-            line-height: 1.5;
-            font-size: 0.85rem;
-        }
-
-        /* Service Items (for reviews, committees, etc.) */
-        .service-list {
-            list-style: none;
-        }
-
-        .service-item {
-            padding: 0.5rem 0;
-            color: var(--text-color);
-            font-size: 0.9rem;
-            border-bottom: 1px dashed #e0e0e0;
-        }
-
-        .service-item:last-child {
-            border-bottom: none;
-        }
-
-        /* Footer */
-        footer {
+            font-weight: 700;
             text-align: center;
-            padding: 2rem;
-            color: var(--light-text);
-            border-top: 1px solid var(--border-color);
-            margin-top: 4rem;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero-section {
-                flex-direction: column;
-                text-align: center;
-            }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
 
-            .hero-content h1 {
-                font-size: 2rem;
-            }
+        /* Small box inside a section */
+        .tile { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; }
+        .tile > strong, .reviews strong { display: block; font-weight: 600; }
+        .tile > span, .reviews div span { display: block; margin-top: 0.15rem; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+
+        /* ---------- News ---------- */
+        .news li { display: flex; align-items: center; gap: 1.1rem; padding: 0.9rem 0; }
+        .news li + li { border-top: 1px solid var(--line); }
+        .news li:last-child { padding-bottom: 0; }
+        .news .icon { flex: none; width: 2rem; font-size: 1.4rem; line-height: 1; text-align: center; }
+        .news .icon .girl { font-size: 1.7rem; }
+        .icon i { color: var(--pink-text); }
+        .star { color: #F7BE2D; }
+        .news strong { display: block; font-weight: 600; line-height: 1.5; }
+        .news div span { display: block; font-size: 0.95rem; color: var(--muted); }
+
+        /* ---------- Papers ---------- */
+        .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+
+        .tag {
+            white-space: nowrap;
+            padding: 0.1rem 0.75rem;
+            border-radius: 14px;
+            background: var(--pink-soft);
+            color: var(--pink-text);
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .pub { display: flex; flex-direction: column; align-items: flex-start; }
+        .pub:hover { border-color: var(--pink); }
+        .pub:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .pub h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+        .pub .authors { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
+        .pub .authors strong { color: var(--text); }
+        .pub .full { margin-top: 0.35rem; font-size: 0.95rem; line-height: 1.55; color: var(--muted); }
+
+        .link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .pub .link { margin-top: auto; padding-top: 0.9rem; }
+        a.link:hover { color: var(--pink-hover); text-decoration: underline; }
+
+        /* ---------- Award ---------- */
+        .award { display: flex; align-items: center; gap: 1.5rem; }
+        .award .icon { font-size: 2.75rem; line-height: 1.2; }
+
+        /* ---------- Counters ---------- */
+        .counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+        .counters.two { grid-template-columns: repeat(2, 1fr); }
+        .counters div { padding: 1.1rem; border-radius: 16px; background: var(--pink-soft); text-align: center; line-height: 1.4; }
+        .counters b { display: block; font-size: 2.4rem; line-height: 1.2; color: var(--pink-text); }
+
+        .year-label { margin: 1.1rem 0 0.6rem; font-weight: 700; color: var(--pink-text); }
+        .group-title + .year-label { margin-top: 0; }
+        .reviews li { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+
+        .reviews .number {
+            flex: none;
+            min-width: 2.25rem;
+            margin: 0;
+            padding: 0.1rem 0.5rem;
+            border-radius: 14px;
+            background: var(--pink-soft);
+            color: var(--pink-text);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        footer { margin-top: 4rem; padding: 0 1.25rem 2.5rem; text-align: center; color: var(--muted); }
+
+        /* ---------- Phones and tablets ---------- */
+        @media (max-width: 860px) {
+            .grid { grid-template-columns: 1fr; }
+            .grid.three { grid-template-columns: 1fr 1fr; }
+            .nav-container { justify-content: flex-end; }
+            section.box { padding: 1.75rem 1.5rem; }
+            .hero { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.75rem 1.5rem; }
+            .hamburger { display: block; }
 
             nav ul {
                 display: none;
-            }
-
-            .hamburger {
-                display: block;
-            }
-
-            nav ul.active {
-                display: flex;
-                flex-direction: column;
                 position: absolute;
-                top: 100%;
+                top: calc(100% + 0.5rem);
                 left: 0;
                 right: 0;
-                background: white;
-                border-bottom: 1px solid var(--border-color);
-                padding: 1rem;
+                padding: 0.75rem;
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                box-shadow: var(--shadow);
             }
 
-            .contact-info {
-                justify-content: center;
-            }
-
-            .social-links {
-                justify-content: center;
-            }
-
-            .cv-grid {
-                grid-template-columns: 1fr;
-            }
+            nav ul.active { display: block; }
+            nav a { padding: 0.65rem 1rem; }
         }
+
+        @media (max-width: 520px) {
+            .grid.three { grid-template-columns: 1fr; }
+            section.box, .hero { padding: 1.5rem 1.1rem; }
+            .counters { gap: 0.5rem; }
+            .counters div { padding: 0.9rem 0.4rem; font-size: 0.95rem; }
+            .counters b { font-size: 1.9rem; }
+            .award { align-items: flex-start; gap: 1rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+            .bio a { color: var(--pink-text); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .bio a:hover { color: var(--pink-hover); }
     </style>
 </head>
 <body>
-    <!-- Header -->
+
     <header>
-        <div class="nav-container">
-            <div class="logo">Alessandra Parziale</div>
-            <nav>
-                <ul>
-                    <li><a href="#home" class="active">Home</a></li>
-                    <li><a href="#publications">Publications</a></li>
-                    <li><a href="#awards">Awards</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                </ul>
-                <div class="hamburger">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </nav>
+        <div class="wrap">
+            <div class="nav-container">
+                <nav>
+                    <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul>
+                        <li><a href="#home">About</a></li>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#publications">Publications</a></li>
+                        <li><a href="#awards">Awards</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#teaching">Teaching</a></li>
+                        <li><a href="#service">Activities</a></li>
+                    </ul>
+                </nav>
+            </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero-section">
-            <div class="profile-image-container">
-                <img src="assets/photo.jpg" alt="Alessandra Parziale" class="profile-image">
-            </div>
-            <div class="hero-content">
+    <main class="wrap">
+
+        <!-- ==================== INTRO AND BIO ==================== -->
+        <div id="home" class="box hero">
+            <div class="profile">
+                <img src="assets/photo.jpg" alt="Portrait of Alessandra Parziale">
                 <h1>Alessandra Parziale</h1>
-                <p class="subtitle">Ph.D. Student</p>
-                
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>alessandra.parziale@gssi.it</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Gran Sasso Science Institute</span>
-                    </div>
+                <p class="role">Ph.D. Student in Computer Science</p>
+                <p class="place">Gran Sasso Science Institute<br>L'Aquila 🦅, Italy 🇮🇹</p>
+                <a class="email" href="mailto:alessandra.parziale@gssi.it">alessandra.parziale@gssi.it</a>
+                <div class="contacts">
+                    <a class="social" href="https://scholar.google.com/citations?user=c7uV7wIAAAAJ&hl=it" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                    <a class="social" href="https://it.linkedin.com/in/alessandra-parziale" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="social" href="https://x.com/ale_parziale?s=11" target="_blank" rel="noopener" aria-label="Twitter/X" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+                    <a class="social" href="https://github.com/AlessandraParziale" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
                 </div>
-
-                <div class="bio-text">
-                    <p>I graduated <strong>cum laude</strong> in 2024 with a Master's degree in Computer Science from the University of Salerno, specializing in Software Engineering and IT Management.</p>
-                    <p>I am pursuing a <strong>PhD in Computer Science</strong> at the <strong>Gran Sasso Science Institute (GSSI)</strong> in L'Aquila (Italy).
-                    My research focuses on <strong>Fairness Engineering</strong>, <strong>Fairness Testing</strong>, and <strong>Bias Monitoring</strong> in <strong>Generative AI</strong> systems.</p>
+            </div>
+            <div>
+                <h2>About me</h2>
+                <div class="bio">
+                    <p>I am a second-year Ph.D. student at the <a href="https://www.gssi.it/" target="_blank" rel="noopener"><strong>Gran Sasso Science Institute (GSSI)</strong></a> in L'Aquila, Italy, supervised by Prof.&nbsp;<a href="https://www.patriziopelliccione.com/" target="_blank" rel="noopener">Patrizio Pelliccione</a>, Dr.&nbsp;<a href="https://valeriapontillo.github.io/" target="_blank" rel="noopener">Valeria Pontillo</a>, and Prof.&nbsp;<a href="https://fpalomba.github.io/" target="_blank" rel="noopener">Fabio Palomba</a>.</p>
+                    <p>I work on software engineering for AI, with a focus on <strong>agentic AI</strong>. Specifically, my doctoral research is about <strong>engineering fair autonomous AI agents</strong>. I study how to understand, assess, and repair their behavior when it becomes unfair across different environments that lead their decisions to change.</p>
+                    <p>Before my Ph.D., I was a Research Assistant at the Software Engineering (SeSa) Lab of the University of Salerno, under the supervision of Prof.&nbsp;<a href="https://fpalomba.github.io/" target="_blank" rel="noopener">Fabio Palomba</a> and Prof.&nbsp;<a href="https://docenti.unisa.it/003241/en/home" target="_blank" rel="noopener">Andrea De Lucia</a>.</p>
                 </div>
+            </div>
+        </div>
 
-                <div class="social-links">
-                    <a href="https://scholar.google.com/citations?user=c7uV7wIAAAAJ&hl=it" target="_blank" title="Google Scholar">
-                        <i class="fas fa-graduation-cap"></i>
-                    </a>
-                    <a href="https://it.linkedin.com/in/alessandra-parziale" target="_blank" title="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://x.com/ale_parziale?s=11" target="_blank" title="Twitter/X">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="https://github.com/AlessandraParziale" target="_blank" title="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
+        <!-- ==================== NEWS ====================
+             To add a news item, copy one <li>...</li> and paste it at the top. -->
+        <section id="news" class="box">
+            <h2>✨ News</h2>
+            <ul class="news">
+                <li>
+                    <span class="icon"><i class="fas fa-file-lines"></i></span>
+                    <div><strong>Fairness is not just an evaluation, it is part of the architecture</strong><span>ICSE 2027, Student Research Competition</span></div>
+                </li>
+                <li>
+                    <span class="icon"><i class="fas fa-file-lines"></i></span>
+                    <div><strong>The Usual Suspects: An Extended Replication Study of GitHub Recruitment Bias in LLMs</strong><span>SANER 2027, Reproducibility Studies and Negative Results Track</span></div>
+                </li>
+                <li>
+                    <span class="icon"><span class="girl">👩🏻‍💻</span></span>
+                    <div><strong>Student Volunteer Co-Chair</strong><span>SANER 2027</span></div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ==================== PUBLICATIONS ====================
+             To add a paper, copy one <article class="tile pub">...</article> into the right group.
+             The number next to each group title is counted automatically.
+             When a PDF is ready, add this line before </article>:
+             <a class="link" href="assets/papers/FILE.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a> -->
+        <section id="publications" class="box">
+            <h2>Publications</h2>
+
+            <div class="group-title"><h3>Journal</h3><span class="count"></span></div>
+            <div class="grid">
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">TOSEM (under submission) | 2026</span></div>
+                    <h4>Specification-Driven Governance for Fairness-by-Design in Agentic Software Engineering: How Far Can We Go?</h4>
+                    <p class="authors">A. Cannavale, <strong>A. Parziale</strong>, V. Pontillo, P. Pelliccione, A. De Lucia, F. Palomba</p>
+                    <p class="full">Transactions on Software Engineering and Methodology</p>
+                    <a class="link" href="https://arxiv.org/pdf/2611.03231" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">IST | 2025</span></div>
+                    <h4>Fairness on a budget, across the board: A cost-effective evaluation of fairness-aware practices across contexts, tasks, and sensitive attributes</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, G. Voria, G. Giordano, G. Catolino, G. Robles, F. Palomba</p>
+                    <p class="full">Information and Software Technology</p>
+                    <a class="link" href="assets/papers/Fairness_on_a_budget.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+            </div>
+
+            <div class="group-title"><h3>Conference &amp; Workshop Papers</h3><span class="count"></span></div>
+            <div class="grid">
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">ICSE-SRC | 2027</span></div>
+                    <h4>Fairness is not just an evaluation, it is part of the architecture</h4>
+                    <p class="authors"><strong>A. Parziale</strong></p>
+                    <p class="full">49th IEEE/ACM International Conference on Software Engineering | Student Research Competition</p>
+                    <a class="link" href="assets/papers/ICSE_2027_SRC.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">SANER-RENE | 2027</span></div>
+                    <h4>The Usual Suspects: An Extended Replication Study of GitHub Recruitment Bias in LLMs</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, G. Voria, V. Pontillo, A. Di Salle, P. Pelliccione, G. Catolino</p>
+                    <p class="full">34th IEEE International Conference on Software Analysis, Evolution and Reengineering | Reproducibility Studies and Negative Results Track</p>
+                    <a class="link" href="assets/papers/SANER_2027_RENE.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">ASE-JAWs | 2026</span></div>
+                    <h4>Architecting Fairness-Aware LLM Interactions</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, V. Pontillo, F. Palomba, P. Pelliccione</p>
+                    <p class="full">41st IEEE/ACM International Conference on Automated Software Engineering | Journal Ahead Workshop</p>
+                    <a class="link" href="https://arxiv.org/pdf/2611.00723" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">ASE-TRUST | 2026</span></div>
+                    <h4>Automated Counterfactual Scenario Generation for Fairness Assessment of Large Language Models: The ScenGen Framework</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, A. D'Auria, D. P. Scaparra, V. Pontillo</p>
+                    <p class="full">41st IEEE/ACM International Conference on Automated Software Engineering | 1st International Workshop on Trustworthy and Responsible Autonomous Systems</p>
+                    <a class="link" href="https://doi.org/10.1145/3843782.3844655" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">ICSE | 2026</span><i class="fas fa-star star"></i></div>
+                    <h4>Toward Systematic Counterfactual Fairness Evaluation of Large Language Models: The CAFFE Framework</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, G. Voria, V. Pontillo, G. Catolino, A. De Lucia, F. Palomba</p>
+                    <p class="full">48th IEEE/ACM International Conference on Software Engineering | Research Track</p>
+                    <a class="link" href="assets/papers/ICSE_CAFFE_Fairness_Testing.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">ICSE-SEIS | 2026</span></div>
+                    <h4>Once Upon a Team: Investigating Bias in LLM-Driven Software Team Composition and Task Allocation</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, G. Voria, V. Pontillo, A. Di Salle, P. Pelliccione, G. Catolino, F. Palomba</p>
+                    <p class="full">48th IEEE/ACM International Conference on Software Engineering | Software Engineering in Society Track</p>
+                    <a class="link" href="assets/papers/ICSE_2026_SEIS.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">SANER-FAIRNESS | 2026</span></div>
+                    <h4>SCOPE: A Dataset of Stereotyped Prompts for Counterfactual Fairness Assessment of LLMs</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, G. Voria, V. Pontillo, A. De Lucia, G. Catolino, F. Palomba</p>
+                    <p class="full">33rd IEEE International Conference on Software Analysis, Evolution and Reengineering | 2nd International Workshop on Fairness in Software Systems</p>
+                    <a class="link" href="assets/papers/SCOPE.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">SANER-FAIRNESS | 2025</span></div>
+                    <h4>Contextual Fairness-Aware Practices in ML: A Cost-Effective Empirical Evaluation</h4>
+                    <p class="authors"><strong>A. Parziale</strong>, G. Voria, G. Giordano, G. Catolino, G. Robles, F. Palomba</p>
+                    <p class="full">32nd IEEE International Conference on Software Analysis, Evolution and Reengineering | 1st International Workshop on Fairness in Software Systems</p>
+                    <a class="link" href="assets/papers/Fairness-Aware%20Practices.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+                <article class="tile pub">
+                    <div class="tags"><span class="tag">SEAA | 2025</span></div>
+                    <h4>Teaching Software Engineering for Artificial Intelligence: An Experience Report</h4>
+                    <p class="authors">F. Palomba, G. Voria, <strong>A. Parziale</strong>, V. Pentangelo, A. Della Porta, V. De Martino, G. Recupito, G. Giordano</p>
+                    <p class="full">51st Euromicro Conference on Software Engineering and Advanced Applications</p>
+                    <a class="link" href="assets/papers/Teaching_Software_Engineering_for_Artificial_Intelligence.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== AWARDS ==================== -->
+        <section id="awards" class="box">
+            <h2>Awards</h2>
+            <div class="tile award">
+                <span class="icon">🏆</span>
+                <div>
+                    <h3>Best Paper Award, 1st International Workshop on Fairness in Software Systems</h3>
+                    <p>Contextual Fairness-Aware Practices in ML: A Cost-Effective Empirical Evaluation</p>
+                    <a class="link" href="assets/papers/Fairness-Aware%20Practices.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Paper</a>
                 </div>
             </div>
         </section>
 
-        <!-- Publications Section -->
-        <section id="publications">
-            <h2 class="section-title">Publications</h2>
+        <!-- ==================== EXPERIENCE ==================== -->
+        <section id="experience" class="box">
+            <h2>Experience</h2>
 
-            <div class="publication-item">
-                <div class="publication-title">Toward Systematic Counterfactual Fairness Evaluation of Large Language Models: The CAFFE Framework</div>
-                <div class="publication-authors"><strong>A. Parziale</strong>, G. Voria, V. Pontillo, G. Catolino, A. De Lucia, F. Palomba</div>
-                <div class="publication-venue">48th International Conference on Software Engineering- ICSE 2026</div>
-                <div class="publication-links">
-                    <span class="publication-type-badge">ICSE | 2026</span>
-                    <a href="assets/papers/ICSE_CAFFE_Fairness_Testing.pdf" target="_blank" class="publication-link">
-                        <i class="fas fa-file-pdf"></i> Paper
-                    </a>
-                </div>
-            </div>
+            <div class="group-title"><h3>Academic Experience</h3></div>
+            <ul class="grid three">
+                <li class="tile"><strong>Research Assistant</strong><span>University of Salerno, Software Engineering (SeSa) Lab</span><span>Advisors: Prof. Fabio Palomba and Prof. Andrea De Lucia</span><span>November 2024 – November 2025</span></li>
+                <li class="tile"><strong>Master's Degree in Computer Science</strong><span>Software Engineering &amp; IT Management, 110/110 cum laude</span><span>Thesis advisor: Prof. Fabio Palomba</span><span>July 2024</span></li>
+                <li class="tile"><strong>Erasmus+ Traineeship</strong><span>Rey Juan Carlos University, Madrid, Spain</span><span>Advisors: Prof. Gregorio Robles Martinez and Prof. Fabio Palomba</span><span>March – June 2024</span></li>
+            </ul>
 
-            <div class="publication-item">
-                <div class="publication-title">Once Upon a Team: Investigating Bias in LLM-Driven Software Team Composition and Task Allocation</div>
-                <div class="publication-authors"><strong>A. Parziale</strong>, G. Voria, V. Pontillo, A. Di Salle, P. Pelliccione, G. Catolino, F. Palomba</div>
-                <div class="publication-venue">48th International Conference on Software Engineering, SE in Society Track - ICSE-SEIS 2026</div>
-                <div class="publication-links">
-                    <span class="publication-type-badge">ICSE-SEIS | 2026</span>
-                    <a href="assets/papers/ICSE_2026_SEIS.pdf" target="_blank" class="publication-link">
-                        <i class="fas fa-file-pdf"></i> Paper
-                    </a>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <div class="publication-title">SCOPE: A Dataset of Stereotyped Prompts for Counterfactual Fairness Assessment of LLMs</div>
-                <div class="publication-authors"><strong>A. Parziale</strong>, G. Voria, V. Pontillo, G. Catolino, A. De Lucia, F. Palomba</div>
-                <div class="publication-venue">International Workshop on Fairness in Software Systems - SANER 2026</div>
-                <div class="publication-links">
-                    <span class="publication-type-badge">SANER - FAIRNESS | 2026 </span>
-                    <a href="assets/papers/SCOPE.pdf" target="_blank" class="publication-link">
-                        <i class="fas fa-file-pdf"></i> Paper
-                    </a>
-                </div>
-            </div>
-
-
-            <div class="publication-item">
-                <div class="publication-title">Fairness on a budget, across the board: A cost-effective evaluation of fairness-aware practices across contexts, tasks, and sensitive attributes</div>
-                <div class="publication-authors"><strong>A. Parziale</strong>, G. Voria, G. Giordano, G. Catolino, G. Robles, F. Palomba</div>
-                <div class="publication-venue">Information and Software Technology - 2025</div>
-                <div class="publication-links">
-                    <span class="publication-type-badge">IST - Journal | 2025</span>
-                    <a href="assets/papers/Fairness_on_a_budget.pdf" target="_blank" class="publication-link">
-                        <i class="fas fa-file-pdf"></i> Paper
-                    </a>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <div class="publication-title">Contextual Fairness-Aware Practices in ML: A Cost-Effective Empirical Evaluation</div>
-                <div class="publication-authors"><strong>A. Parziale</strong>, G. Voria, G. Giordano, G. Catolino, G. Robles, F. Palomba</div>
-                <div class="publication-venue">International Workshop on Fairness in Software Systems - SANER 2025</div>
-                <div class="publication-links">
-                    <span class="publication-type-badge">SANER - FAIRNESS | 2025 </span>
-                    <a href="assets/papers/Fairness-Aware Practices.pdf" target="_blank" class="publication-link">
-                        <i class="fas fa-file-pdf"></i> Paper
-                    </a>
-  
-                </div>
-            </div>
-
-
-            <div class="publication-item">
-                <div class="publication-title">Teaching Software Engineering for Artificial Intelligence: An Experience Report</div>
-                <div class="publication-authors">F. Palomba, G. Voria, <strong>A. Parziale</strong>, V. Pentangelo, A. Della Porta, V. De Martino, G. Recupito, G. Giordano</div>
-                <div class="publication-venue">Euromicro Conference on Software Engineering and Advanced Applications - 2025</div>
-                <div class="publication-links">
-                    <span class="publication-type-badge">SEAA | 2025</span>
-                    <a href="assets/papers/Teaching_Software_Engineering_for_Artificial_Intelligence.pdf" target="_blank" class="publication-link">
-                        <i class="fas fa-file-pdf"></i> Paper
-                    </a>
-                </div>
-            </div>
-
-
+            <div class="group-title"><h3>Collaborations</h3></div>
+            <ul class="grid three">
+                <li class="tile"><strong>Virginia Commonwealth University</strong><span>Richmond, Virginia, USA</span></li>
+                <li class="tile"><strong>University of Salerno</strong><span>Salerno, Italy</span></li>
+                <li class="tile"><strong>Rey Juan Carlos University</strong><span>Madrid, Spain</span></li>
+            </ul>
         </section>
 
-        <!-- Awards Section -->
-        <section id="awards">
-            <h2 class="section-title">Awards and Recognition</h2>
-            <div class="award-item">
-                <div class="award-icon">
-                    <i class="fas fa-trophy"></i>
-                </div>
-                <div class="award-content">
-                    <h3>Best Paper Award</h3>
-                    <p>1st International Workshop on Fairness in Software Systems (Fairness 2025)<br>
-                    <strong>SANER 2025</strong><br>
+        <!-- ==================== TEACHING ==================== -->
+        <section id="teaching" class="box">
+            <h2>Teaching &amp; Supervision</h2>
 
-                    Montréal, Québec, Canada</p><br>
-                    <div class="publication-links">
-                    <a href="assets/papers/Fairness-Aware Practices.pdf" target="_blank" class="publication-link">
-                        <i class="fas fa-file-pdf"></i> Paper
-                    </a>
-                </div>
-                </div>
+            <div class="group-title"><h3>Guest Lectures</h3></div>
+            <ul class="grid ">
+                <li class="tile"><strong>Software Engineering for Artificial Intelligence (BSc)</strong><span>Fairness in Practice, 2 lectures, 2026</span></li>
+                <li class="tile"><strong>Software Engineering for AI (MSc)</strong><span>Fairness in Practice, 2025</span></li>
+            </ul>
+
+            <div class="group-title"><h3>Course Support</h3></div>
+            <ul class="grid ">
+                <li class="tile"><strong>Fundamentals of Artificial Intelligence (BSc)</strong><span>Teaching and exam support</span></li>
+                <li class="tile"><strong>Software Engineering (BSc)</strong><span>Exam support</span></li>
+            </ul>
+
+            <div class="group-title"><h3>Thesis Co-Supervision</h3></div>
+            <div class="counters two">
+                <div><b>13</b>BSc theses</div>
+                <div><b>2</b>MSc theses</div>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience">
-            <h2 class="section-title">Experience</h2>
+        <!-- ==================== SERVICE ==================== -->
+        <section id="service" class="box">
+            <h2>Academic Activities</h2>
 
-            <div class="cv-grid">
-
-                <div class="cv-category">
-                    <h3>Academic Experience</h3>
-                    
-                    <div class="cv-item">
-                        <div class="cv-item-title">Co-supervisor</div>
-                        <div class="cv-item-period2">6 Bachelor and Master Students</div>
-                    </div>
-
-                    <div class="cv-item">
-                        <div class="cv-item-title">Research Assistant</div>
-                        <div class="cv-item-subtitle">University of Salerno - Software Engineering (SeSa) Lab </div>
-                        <div class="cv-item-description">Advisors: Prof. Fabio Palomba and Prof. Andrea De Lucia</div>
-                        <div class="cv-item-period2">November 2024 - November 2025</div>
-                    </div>
-
-                    <div class="cv-item">
-                        <div class="cv-item-title">Master’s Degree in Computer Science</div>
-                        <div class="cv-item-period2">Software Engineering & IT Management <br> 110 cum laude <br> July 2024</div>
-                        <div class="cv-item-description">Thesis Advisor: Prof. F. Palomba</div>
-                    </div>
-                    
-
-                    <div class="cv-item">
-                        <div class="cv-item-title">Erasmus+ Traineeship</div>
-                        <div class="cv-item-description">Advisors: Prof. G. Robles Martinez and Prof. F. Palomba</div>
-                        <div class="cv-item-period2">Rey Juan Carlos University [Madrid, Spain] <br> March – June 2024</div>
-                    </div>
-
-                </div>
-
-
-                <div class="cv-category">
-                    <h3>Program Committee</h3>
-                    <ul class="service-list">
-
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">MSR 2026 Mining Challenge&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[co-located with ICSE 2026]</div>
-                        </div>
-                        
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">MSR 2026&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[ICSE 2026]</div>
-                        <div class="cv-item-subtitle">Junior Program Committee</div>
-                        </div>
-
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">TechDebt 2026&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[ICSE 2026]</div>
-                        <div class="cv-item-subtitle">Junior Program Committee</div>
-                        </div>
-
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">TRUST 2026&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[ASE 2026]</div>
-                        </div>
-
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">EXTRA 2026&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[SEAA 2026]</div>
-                        </div>
-
-
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">EQUISA 2026&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[EASE 2026]</div>
-                        </div>
-                        
-
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">Fairness 2026&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[SANER 2026]</div>
-                        </div>
-
-
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">AIware 2025&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">[ASE 2025]</div>
-                        </div>
-
-                    </ul>
-                </div>
-
-
-
-                <!--
-                <div class="cv-category">
-                    <h3>Projects</h3>
-                    <div class="cv-item">
-                        <div class="cv-item-title">Esistere</div>
-                        <div class="cv-item-subtitle">University of Salerno</div>
-                        <div class="cv-item-period">March 2024</div>
-                        <div class="cv-item-description">Web application for Alzheimer's patients and caregivers</div>
-                    </div>
-                </div>
--->
-
-                <div class="cv-category">
-                    <h3>Organizing Committee</h3>
-                    <ul class="service-list">
-
-                        <div class="cv-item">
-                        <div class="cv-item-title">Publicity Chair</div>
-                        <div class="cv-item-period2">Fairness Workshop [SANER 2026]</div>
-                        </div>
-
-                        <div class="cv-item">
-                        <div class="cv-item-title">Web and Publicity Chair</div>
-                        <div class="cv-item-period2">SQA4AI Workshop [SANER 2026]</div>
-                        </div>
-
-                        <div class="cv-item">
-                        <div class="cv-item-title">Web and Publicity Chair</div>
-                        <div class="cv-item-period2">TRUST Workshop [ASE 2026]</div>
-                        </div>
-                    
-
-                    </ul>
-                </div>
-
-
-                <div class="cv-category">
-                    <h3>Collaborations</h3>
-                    <ul class="service-list">
-
-                        <div class="cv-item">
-                        <div class="cv-item-title">Virginia Commonwealth University</div>
-                        <div class="cv-item-period2">[Richmond, Virginia, USA]</div>
-                        </div>
-
-                        <div class="cv-item">
-                        <div class="cv-item-title">University of Salerno</div>
-                        <div class="cv-item-period2">[Salerno, Italy]</div>
-                        </div>
-
-                        <div class="cv-item">
-                        <div class="cv-item-title">Rey Juan Carlos University</div>
-                        <div class="cv-item-period2">[Madrid, Spain]</div>
-                        </div>
-
-
-                    </ul>
-                </div>
-
-                <!--
-                <div class="cv-category">
-                    <h3>Research Experience</h3>
-                    <div class="cv-item">
-                        <div class="cv-item-title">Research Assistant</div>
-                        <div class="cv-item-subtitle">University of Salerno - Software Engineering (SeSa) Lab </div>
-                        <div class="cv-item-description">Advisors: Prof. Fabio Palomba and Prof. Andrea De Lucia</div>
-                        <div class="cv-item-period2">November 2024 - November 2025</div>
-                    </div>
-                </div>
-
--->
-                <div class="cv-category">
-                    <h3>Journal & Conference Reviews</h3>
-                    <ul class="service-list">
-                        <div class="cv-item">
-                        <div class="cv-item-title" style="display: inline-block;">Reviewed research articles for&nbsp;</div>
-                        <div class="cv-item-period2" style="display: inline-block;">IST, JSS, SoftwareX, and SCICO</div>
-                        </div>
-                        
-                    </ul>
-                </div>
-
-
-                <div class="cv-category">
-                    <h3>Student Volunteer</h3>
-                    <ul class="service-list">
-                        <div class="cv-item">
-                        <div class="cv-item-period2">ICSE 2026</div>
-                        <div class="cv-item-period2">DSD/SEAA 2025</div>
-                        </div>
-                    </ul>
-                </div>
-
-            
-
-                
+            <!-- REVIEW COUNTERS
+                 Conferences: change the number 50 below by hand.
+                 Journals: change data-reviews="..." in the list below, the journal total and the general total update themselves. -->
+            <div class="counters">
+                <div><b id="total-all"></b>Total reviews</div>
+                <div><b id="total-pc">50</b>Conference &amp; workshop reviews</div>
+                <div><b id="total-journals"></b>Journal reviews</div>
             </div>
+
+            <div class="group-title"><h3>Program Committee</h3></div>
+            <p class="year-label">2027</p>
+            <ul class="grid three">
+                <li class="tile"><strong>CHASE 2027</strong><span>Co-located with ICSE 2027</span></li>
+                <li class="tile"><strong>ICSE 2027</strong><span>Shadow Program Committee</span></li>
+                <li class="tile"><strong>SANER 2027</strong><span>RENE Track</span></li>
+                <li class="tile"><strong>MSR 2027</strong><span>Mining Challenge</span></li>
+                <li class="tile"><strong>MSR 2027</strong><span>Data and Tool Showcase Track</span></li>
+                <li class="tile"><strong>TechDebt 2027</strong><span>Junior Program Committee, co-located with ICSE 2027</span></li>
+            </ul>
+            <p class="year-label">2026</p>
+            <ul class="grid three">
+                <li class="tile"><strong>SE4AgenticAI 2026</strong><span>Workshop at IEEE Big Data 2026</span></li>
+                <li class="tile"><strong>TRUST 2026</strong><span>Workshop at ASE 2026</span></li>
+                <li class="tile"><strong>EXTRA 2026</strong><span>Workshop at SEAA 2026</span></li>
+                <li class="tile"><strong>EQUISA 2026</strong><span>Workshop at EASE 2026</span></li>
+                <li class="tile"><strong>MSR 2026</strong><span>Mining Challenge</span></li>
+                <li class="tile"><strong>MSR 2026</strong><span>Junior Program Committee</span></li>
+                <li class="tile"><strong>TechDebt 2026</strong><span>Junior Program Committee, co-located with ICSE 2026</span></li>
+                <li class="tile"><strong>Fairness 2026</strong><span>Workshop at SANER 2026</span></li>
+                <li class="tile"><strong>AI4TD 2026</strong><span>Workshop at XP 2026</span></li>
+            </ul>
+            <p class="year-label">2025</p>
+            <ul class="grid three">
+                <li class="tile"><strong>AIware 2025</strong><span>Co-located with ASE 2025</span></li>
+            </ul>
+
+            <div class="group-title"><h3>Journal Reviews</h3></div>
+            <ul class="grid three reviews" id="journal-list">
+                <li class="tile" data-reviews="4"><div><strong>EMSE</strong><span>Empirical Software Engineering</span></div></li>
+                <li class="tile" data-reviews="4"><div><strong>IST</strong><span>Information and Software Technology</span></div></li>
+                <li class="tile" data-reviews="4"><div><strong>JCL</strong><span>Journal of Computer Languages</span></div></li>
+                <li class="tile" data-reviews="3"><div><strong>TSE</strong><span>IEEE Transactions on Software Engineering</span></div></li>
+                <li class="tile" data-reviews="3"><div><strong>JSS</strong><span>Journal of Systems and Software</span></div></li>
+                <li class="tile" data-reviews="3"><div><strong>SoftwareX</strong><span>Elsevier</span></div></li>
+                <li class="tile" data-reviews="2"><div><strong>SCICO</strong><span>Science of Computer Programming</span></div></li>
+                <li class="tile" data-reviews="1"><div><strong>SQJ</strong><span>Software Quality Journal</span></div></li>
+            </ul>
+
+            <div class="group-title"><h3>Organizing Committee</h3></div>
+            <ul class="grid ">
+                <li class="tile"><strong>Student Volunteer Co-Chair <i class="fas fa-star star"></i></strong><span>SANER 2027</span></li>
+                <li class="tile"><strong>Web and Publicity Chair</strong><span>TRUST Workshop, ASE 2026</span></li>
+                <li class="tile"><strong>Web and Publicity Chair</strong><span>SQA4AI Workshop, SANER 2026</span></li>
+                <li class="tile"><strong>Publicity Chair</strong><span>Fairness Workshop, SANER 2026</span></li>
+            </ul>
+
+            <div class="group-title"><h3>Student Volunteer</h3></div>
+            <ul class="grid three">
+                <li class="tile"><strong>ICSME 2026</strong></li>
+                <li class="tile"><strong>ICSE 2026</strong></li>
+                <li class="tile"><strong>DSD/SEAA 2025</strong></li>
+            </ul>
         </section>
     </main>
 
-    <!-- Footer -->
     <footer>
-        <p>© 2025 Alessandra Parziale.</p>
+        <p>© 2026 Alessandra Parziale</p>
     </footer>
 
     <script>
-        // Mobile menu toggle
-        document.querySelector('.hamburger').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('active');
+        // Mobile menu
+        const menu = document.querySelector('nav ul');
+        const menuButton = document.querySelector('.hamburger');
+
+        function setMenu(open) {
+            menu.classList.toggle('active', open);
+            menuButton.setAttribute('aria-expanded', open);
+            menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        }
+
+        menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('active')));
+        menu.addEventListener('click', () => setMenu(false));
+
+        // Highlight the current section in the menu
+        const navLinks = [...document.querySelectorAll('nav a')];
+        const navSections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
+
+        function updateActiveLink() {
+            const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
+            let current = -1;
+            navSections.forEach((section, i) => {
+                if (section.getBoundingClientRect().top <= 140) current = i;
+            });
+            if (atBottom) current = navSections.length - 1;
+            navLinks.forEach((link, i) => link.classList.toggle('active', i === current));
+        }
+
+        window.addEventListener('scroll', updateActiveLink, { passive: true });
+        updateActiveLink();
+
+        // Publication counters
+        document.querySelectorAll('#publications .group-title').forEach(title => {
+            title.querySelector('.count').textContent = title.nextElementSibling.querySelectorAll('.pub').length;
         });
 
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    document.querySelector('nav ul').classList.remove('active');
-                }
+        // Review counters
+        function showReviews(listId) {
+            let total = 0;
+            document.querySelectorAll(`#${listId} li`).forEach(item => {
+                const n = Number(item.dataset.reviews);
+                const badge = document.createElement('span');
+                badge.className = 'number';
+                badge.textContent = n;
+                badge.title = n === 1 ? '1 review' : `${n} reviews`;
+                item.appendChild(badge);
+                total += n;
             });
-        });
+            return total;
+        }
 
-        // Active nav link
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('nav a');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (window.pageYOffset >= sectionTop - 100) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
+        const pcTotal = Number(document.getElementById('total-pc').textContent);
+        const journalTotal = showReviews('journal-list');
+        document.getElementById('total-journals').textContent = journalTotal;
+        document.getElementById('total-all').textContent = pcTotal + journalTotal;
     </script>
 </body>
 </html>
